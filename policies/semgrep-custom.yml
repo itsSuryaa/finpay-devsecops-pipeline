@@ -1,0 +1,9 @@
+rules:
+  - id: finpay-no-dynamic-exec
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+    message: "Security Policy Violation: Avoid eval() or exec() in FinPay API."
+    languages: [python]
+    severity: ERROR
