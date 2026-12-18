@@ -1,12 +1,16 @@
 FROM python:3.12-slim
 
-# Create a non-root user
-RUN useradd --create-home --shell /bin/bash appuser
+# Patch OS-level CVEs and create a non-root user
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --create-home --shell /bin/bash appuser
 
 WORKDIR /home/appuser/app
 
 COPY app/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
 
