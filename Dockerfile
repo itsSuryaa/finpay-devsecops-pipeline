@@ -9,9 +9,10 @@ RUN apt-get update && \
 WORKDIR /home/appuser/app
 
 COPY app/requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
-    pip install --no-cache-dir -r requirements.txt
-
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip uninstall -y setuptools && \
+    rm -rf /usr/local/lib/python3.12/ensurepip
 
 COPY app/ ./app/
 
